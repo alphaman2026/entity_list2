@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Alphaman ...  BIS Entity List Viewer</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ── 로딩 오버레이 ── -->
+  <div id="overlay">
+    <div class="spinner"></div>
+    <div id="overlay-msg">ecfr.gov에서 데이터 수신 중…</div>
+    <div id="overlay-sub"></div>
+  </div>
+
+  <!-- ── 헤더 ── -->
+  <header id="hdr">
+    <div class="hdr-title-row">
+      <div class="hdr-icon">🚫</div>
+      <div>
+        <h1>BIS Entity List 전체 조회</h1>
+        <p>
+          출처:
+          <a href="https://www.ecfr.gov/current/title-15/subtitle-B/chapter-VII/subchapter-C/part-744/appendix-Supplement%20No.%204%20to%20Part%20744"
+             target="_blank" rel="noopener">
+            ecfr.gov — 15 CFR Part 744, Supplement No. 4
+          </a>
+        </p>
+      </div>
+    </div>
+
+    <div class="stat-row">
+      <div class="stat-box"><span class="stat-label">전체 등재</span><span class="stat-val" id="st-total">—</span></div>
+      <div class="stat-box"><span class="stat-label">국가 수</span><span class="stat-val" id="st-ctry">—</span></div>
+      <div class="stat-box"><span class="stat-label">검색 결과</span><span class="stat-val" id="st-filtered">—</span></div>
+      <div class="stat-box"><span class="stat-label">로드 시각</span><span class="stat-val" id="st-time" style="color:#10b981">—</span></div>
+      <button id="loadBtn" onclick="loadData()">🔄 전체 데이터 로드</button>
+    </div>
+
+    <div id="prog-wrap">
+      <div id="prog-label">준비 중…</div>
+      <div id="prog-bar"><div id="prog-fill"></div></div>
+    </div>
+
+    <div id="err-box"></div>
+    <div id="ok-box"></div>
+  </header>
+
+  <!-- ── 컨트롤 ── -->
+  <section id="ctrl">
+    <div class="ctrl-row">
+      <input id="search-input" type="text"
+             placeholder="🔍  기업명, 국가, 주소, 별칭 검색…"
+             oninput="onSearch()" />
+      <select id="country-sel" onchange="onCountryChange()">
+        <option value="ALL">🌍 전체 국가</option>
+      </select>
+      <select id="sort-sel" onchange="onSortChange()">
+        <option value="name">이름순</option>
+        <option value="country">국가순</option>
+      </select>
+      <button class="btn-secondary" id="dir-btn" onclick="toggleDir()">↑ 오름차순</button>
+    </div>
+    <div id="ctry-tabs"></div>
+    <div id="result-count"></div>
+  </section>
+
+  <!-- ── 테이블 ── -->
+  <main id="main">
+    <div class="table-wrap">
+      <table id="tbl">
+        <thead>
+          <tr>
+            <th class="col-num">#</th>
+            <th id="th-name"    class="sortable" onclick="setSort('name')">기업 / 단체명</th>
+            <th id="th-country" class="sortable" onclick="setSort('country')">국가</th>
+            <th>주소</th>
+            <th>라이선스 정책</th>
+            <th>Federal Register</th>
+          </tr>
+        </thead>
+        <tbody id="tbl-body"></tbody>
+      </table>
+    </div>
+
+    <div id="pagination"></div>
+
+    <footer id="footer">
+      <strong>📌 출처 및 유의사항</strong><br />
+      • 데이터 API:
+        <a href="https://www.ecfr.gov/api/renderer/v1/content/enhanced/current/title-15/part-744?appendix=Supplement%20No.%204%20to%20Part%20744"
+           target="_blank" rel="noopener">ecfr.gov 공개 API</a>
+        를 브라우저에서 실시간 파싱<br />
+      • 공식 원본:
+        <a href="https://www.ecfr.gov/current/title-15/subtitle-B/chapter-VII/subchapter-C/part-744/appendix-Supplement%20No.%204%20to%20Part%20744"
+           target="_blank" rel="noopener">ecfr.gov Supplement No. 4 to Part 744</a><br />
+      • 본 목록은 참고용이며 법적 효력이 없습니다. 반드시 공식 원본을 확인하세요.
+    </footer>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
